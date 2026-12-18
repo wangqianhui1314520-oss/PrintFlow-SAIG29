@@ -1,0 +1,8 @@
+# Windows CPython 3.12 x64; install in a new virtual environment.
+charset-normalizer==3.5.2
+et-xmlfile==2.0.0
+openpyxl==3.1.5
+Pillow==13.0.0
+pypdf==6.21.4
+pypdfium2==5.13.0
+reportlab==4.4.9

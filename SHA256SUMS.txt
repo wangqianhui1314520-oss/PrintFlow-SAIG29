@@ -1,0 +1,3 @@
+9400bd3b7237c26ee483507c1aafbe0720da9166ce8adeacd1003e8d581c5bc4  PrintFlow-1.4.0-Windows-x64.zip
+ffc883a535c6bbfad44cd39105e7272fb23f98728828b9a77f5ba6295a2ff3b8  PrintFlow-Spectrum-Inputs.zip
+1071c830c6a624c9c886fa8e03b5a2bb94417be679c2cc0f74b804166d4b3470  PrintFlow-Spectrum-Results.zip

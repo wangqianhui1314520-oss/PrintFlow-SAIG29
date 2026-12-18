@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="逐件查看光谱设计节十种印刷物料的实际出片、印前参数和质检报告，切换文件命名规则后下载 PDF。">
+<title>光谱设计节 · 印刷样件 | PrintFlow 印前助手</title>
+<style>
+:root{color-scheme:light;--ink:#17223b;--muted:#63718a;--line:#e2e6ee;--indigo:#4e43db;--tint:#f0efff;--page:#f6f7fb;--teal:#00745a;--gap:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:14px/1.5 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;margin:0;padding:0}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,a:focus-visible{outline:3px solid #7166ed;outline-offset:2px;z-index:2}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+h1,h2,h3,p,dl,dd{margin:0}
+[hidden]{display:none!important}
+.frame{width:min(100% - clamp(40px,6vw,126px),1540px);margin-inline:auto}
+.flex,.button,.icon,.brand,.doclinks,.toolbar,.meter,.help,.eyebrow{display:flex;align-items:center}
+.between{justify-content:space-between}
+.icon,.button{justify-content:center;gap:8px;border-radius:9px;color:var(--ink);font-weight:600;line-height:1.2;transition:background .16s,color .16s,box-shadow .16s}
+.icon{height:34px;width:34px;flex:none;color:#53627e}
+.icon:hover:not(:disabled),.soft:hover{color:var(--indigo);background:var(--tint)}
+.button{min-height:39px;padding:9px 15px;white-space:nowrap;font-size:13px}
+.primary{background:var(--indigo);color:white;box-shadow:0 2px 3px #3e359f13}
+.primary:hover{background:#3931ba;box-shadow:0 5px 12px #453ac92a}
+.soft{background:#fff;border:1px solid var(--line)}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .frame{height:66px}
+.brand{gap:10px;font:750 23px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.8px}
+.brand svg{width:32px;height:32px;stroke:none}
+.brand span{margin-left:7px;border-left:1px solid #dce1ea;padding:3px 0 3px 17px;color:var(--muted);font:500 14px/1.15 "Microsoft YaHei",sans-serif;letter-spacing:.03em}
+.tools{gap:20px}
+.repo{display:flex;gap:7px;align-items:center;font-weight:600}
+.repo:hover,.link:hover,.doclinks a:hover{color:var(--indigo)}
+.repo svg{width:21px;height:21px;fill:currentColor;stroke:none}
+.title{min-height:100px;gap:20px}
+h1{font-size:27px;line-height:1.32;letter-spacing:.01em}
+.title-name{gap:14px}
+.eyebrow{background:#ebeafb;color:#483ec2;font-size:12px;font-weight:600;height:25px;padding:0 9px;border-radius:6px;gap:6px;white-space:nowrap}
+.description{color:var(--muted);font-size:13px;margin-top:5px}
+.doclinks{gap:8px;flex:none}
+.doclinks a svg{width:17px;height:17px}
+.board{display:grid;grid-template-columns:clamp(202px,17vw,244px) minmax(0,1fr) clamp(304px,25vw,364px);gap:var(--gap);height:clamp(550px,calc(100vh - 232px),895px);height:clamp(550px,calc(100dvh - 232px),895px)}
+.card{background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 3px 8px #24365d04;min-width:0;min-height:0;overflow:hidden}
+.rail,.paper,.info{display:flex;flex-direction:column}
+h2{font-weight:700;font-size:16px}
+.rail h2{display:flex;align-items:center;gap:9px;padding:0 18px;min-height:57px}
+.count{color:var(--indigo);background:var(--tint);padding:1px 7px;font-size:12px;font-weight:650;border-radius:6px}
+.list{display:flex;flex-direction:column;gap:4px;padding:1px 9px 11px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d9dfeb transparent}
+.tile{position:relative;flex:none;border:1px solid transparent;border-radius:10px;padding:8px 11px;display:flex;align-items:center;gap:12px;text-align:left}
+.tile:not([aria-current=true]):hover{background:#f6f7fa}
+.tile[aria-current=true]{background:var(--tint);border-color:#cbc7fb;color:var(--indigo)}
+.tile[aria-current=true]:after{content:"";margin-left:auto;display:block;height:7px;width:7px;border-radius:50%;background:var(--indigo)}
+.tile span{display:flex;flex-direction:column;gap:2px;font-weight:600}
+.tile small,.code{font-size:12px;font-family:Consolas,"SFMono-Regular",monospace;font-weight:400;letter-spacing:.025em;color:#687693}
+.tile[aria-current=true] small{color:var(--indigo)}
+.tile img{width:36px;height:42px;object-fit:contain;filter:drop-shadow(0 1px 2px #24355725)}
+.toolbar{justify-content:space-between;padding:0 16px 0 20px;min-height:57px;gap:10px}
+.toolbar h2{display:flex;align-items:baseline;gap:12px;min-width:0}
+.meter{font-size:12px;line-height:1;font-variant-numeric:tabular-nums;gap:5px;color:#475571}
+.artboard{position:relative;flex:1;min-height:0;background:radial-gradient(#cdd4e3 0.85px,transparent 1px) 50% 50%/16px 16px,#edf0f6;border-block:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+#open{position:absolute;inset:0;display:block;width:100%;height:100%;padding:clamp(20px,2.6vh,32px);cursor:zoom-in}
+#open:focus-visible{outline-offset:-3px}
+#preview{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px #17284b21) drop-shadow(0 1px 2px #17284b16)}
+.caption{height:50px;padding:0 18px;gap:12px;color:var(--muted);font-size:12px}
+.caption .link{color:var(--indigo);font-weight:600;font-size:13px}
+.caption button,.caption a{gap:7px;min-height:35px}
+.caption button:hover{color:var(--indigo)}
+.caption svg{width:16px}
+.info{overflow:auto;scrollbar-width:thin}
+.spec,.output{padding:clamp(17px,1.55vw,25px)}
+.spec{flex:1;display:flex;flex-direction:column}
+.status{color:var(--teal);display:flex;gap:6px;align-items:center;font-weight:600;font-size:12px}
+.status svg{width:16px;height:16px}
+.size{margin:16px 0 11px;padding:12px 15px;background:#f5f6fa;border-radius:10px}
+.size span,.props dt,.filename span{font-size:13px;color:var(--muted)}
+.size strong{display:block;font-size:clamp(22px,1.82vw,27px);font-weight:650;letter-spacing:-.02em;line-height:1.35;font-variant-numeric:tabular-nums;margin-top:1px}
+.size strong small{margin-left:7px;font-size:14px;font-weight:500;letter-spacing:0}
+.props{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.props div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 0;min-height:29px}
+.props dd{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;text-align:right}
+.output{border-top:1px solid var(--line)}
+.tabs{display:flex;margin:14px 0 12px;border-radius:9px;background:#f0f2f7;padding:4px;gap:3px}
+.tabs button{flex:1;height:32px;color:#586582;white-space:nowrap;font-weight:500;font-size:13px;border-radius:6px}
+.tabs button:hover{color:var(--indigo)}
+.tabs [aria-pressed=true]{color:var(--indigo);background:white;box-shadow:0 1px 3px #27396824;font-weight:650}
+.filename{padding:11px 12px;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:9px}
+#filename{overflow-wrap:anywhere;color:var(--ink);font-weight:500;line-height:1.55;font-size:13px;user-select:all}
+#copy{width:30px;height:30px}
+#download{width:100%;margin-top:15px;min-height:44px;font-size:14px}
+.help{justify-content:center;min-height:65px;gap:8px;font-size:12.5px;color:var(--muted);line-height:1.65}
+.help a{color:var(--indigo);font-weight:600}
+.help svg{height:16px;width:16px}
+dialog{width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;margin:0;background:#172137;color:white;border:0;padding:0}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#172137}
+body:has(dialog[open]){overflow:hidden}
+dialog .toolbar{flex:none;background:#111a2e;min-height:62px;padding-inline:3vw}
+dialog .icon{color:#fff}
+dialog .icon:hover:not(:disabled){background:#2e3b54;color:#fff}
+dialog h2{font-size:15px}
+#zoomValue{font-size:13px;min-width:55px;font-variant-numeric:tabular-nums;text-align:center}
+#zoomArea{display:flex;overflow:auto;flex:1}
+#large{display:block;margin:auto;max-width:none}
+#zoomArea.pan{cursor:grab}
+#zoomArea.drag{cursor:grabbing}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1b2742;color:white;padding:11px 20px;border-radius:12px;box-shadow:0 5px 26px #212b4530;z-index:4;font-size:13px;white-space:nowrap}
+#error{padding:30px 20px;margin:40px auto;line-height:2;text-align:center}
+#error a{color:var(--indigo);font-weight:bold}
+@media(min-height:900px) and (min-width:1021px){.props div{max-height:52px}.output{padding-block:25px}.tabs{margin:19px 0 15px}#download{margin-top:20px}.size{padding-block:17px}.filename{min-height:75px}}
+@media(max-width:1190px){.extra{display:none}:root{--gap:13px}.frame{width:calc(100% - 40px)}.board{grid-template-columns:195px minmax(0,1fr) 298px}.spec,.output{padding:16px}.tile{gap:9px}.doclinks .button{padding-inline:11px}.toolbar{padding-inline:13px}.caption{padding-inline:14px}}
+@media(max-width:1000px){
+.frame{width:calc(100% - 32px)}
+.board{grid-template-columns:minmax(0,1fr) 292px;height:auto;grid-template-rows:auto clamp(546px,calc(100vh - 330px),790px)}
+.rail{grid-column:1/-1}.rail h2{display:none}.list{flex-direction:row;padding:8px;gap:5px}
+.tile{padding:7px 11px;min-width:124px}.tile[aria-current=true]:after{display:none}.tile img{width:30px;height:37px}.tile span{font-size:13px}
+.title{min-height:88px;gap:8px}h1{font-size:23px}.description{font-size:12px}.doclinks{gap:6px}
+.doclinks .button{padding:7px 10px;gap:5px;font-size:12px;min-height:36px}.brand span{display:none}
+.help{padding:14px 5px}.size{margin:12px 0 8px}
+}
+@media(max-width:750px){
+.frame{width:calc(100% - 26px)}.top .frame{height:58px}.brand{font-size:20px;gap:7px}.brand svg{width:27px;height:27px}
+.tools{gap:13px}.repo span{display:none}.tools .button{font-size:12px;gap:6px;padding:7px 10px;min-height:35px}.tools .button svg{width:16px}
+.title{display:block;padding:18px 0 12px}.title-name{gap:10px}.description{font-size:12px}
+.doclinks{margin-top:13px}.doclinks .button{flex:1;padding-inline:5px}
+.board{display:flex;flex-direction:column;gap:12px}
+.paper{height:clamp(386px,56vh,570px)}.toolbar{min-height:47px}
+.toolbar h2{font-size:15px}.caption{height:41px}.caption,.caption .link{font-size:12px}#open{padding:16px}
+.size{margin:12px 0}.tile{min-width:115px;padding:6px 9px}
+.props div{padding-block:6px}.help{font-size:12px;align-items:flex-start}.help svg{margin-top:2px}
+dialog .toolbar{gap:4px;flex-wrap:wrap;padding-block:7px}dialog .toolbar h2{font-size:13px}dialog .icon{width:31px}
+}
+@media(max-width:370px){.tools{gap:9px}.tools .button{padding-inline:7px}.tools .button svg{display:none}.doclinks a svg{display:none}.toolbar h2{gap:6px}.meter{gap:1px}}
+@media(min-width:751px) and (max-height:855px){
+.spec,.output{padding-block:14px}
+.size{margin-block:12px 6px;padding-block:10px}
+.tabs{margin-block:10px}
+.filename{min-height:62px;padding-block:9px}
+#download{margin-top:12px}
+}
+@media(min-width:1001px) and (max-height:940px){
+.list{gap:2px}
+.tile{padding-block:clamp(2px,calc((100vh - 766px) / 20 + 2px),8px)}
+.tile img{height:37px}
+.tile span{gap:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V4a1 1 0 0 1 1-1h12v1"/></symbol>
+<symbol id="listIcon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10M3 15h18"/></symbol>
+<symbol id="reportIcon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 14l3 3 5-5"/></symbol>
+<symbol id="thumbnails" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="prevIcon" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="nextIcon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="newIcon" viewBox="0 0 24 24"><path d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5M11 13 21 3m-7 0h7v7"/></symbol>
+<symbol id="zoomIcon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M7 10h6m-3-3v6m5 2 6 6"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="plusIcon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minusIcon" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="fitIcon" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+<symbol id="okIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="infoIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+</defs></svg>
+<header class="top">
+ <div class="frame flex between">
+  <div class="brand">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#958cfc" d="m2 19 14 7 14-7v4l-14 7-14-7z"/><path fill="#7167ef" d="m2 12 14 7 14-7v4l-14 7-14-7z"/><path fill="#4e43db" d="M2 9 16 2l14 7-14 7z"/></svg>
+   PrintFlow<span>印前助手</span>
+  </div>
+  <nav class="tools flex" aria-label="项目入口">
+   <a class="repo" href="https://github.com/wangqianhui1314520-oss/PrintFlow-SAIG29" target="_blank" rel="noopener" aria-label="在 GitHub 查看项目">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a11.2 11.2 0 0 0-3.55 21.83c.56.1.76-.24.76-.54v-2.1c-3.13.69-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.23.71-1.51-2.5-.28-5.12-1.24-5.12-5.54 0-1.22.44-2.23 1.16-3.01-.12-.28-.51-1.43.11-2.98 0 0 .95-.31 3.1 1.15a10.85 10.85 0 0 1 5.65 0c2.15-1.46 3.1-1.15 3.1-1.15.62 1.55.23 2.7.11 2.98.73.78 1.16 1.79 1.16 3.01 0 4.31-2.63 5.25-5.13 5.53.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></svg><span>GitHub</span>
+   </a>
+   <a id="windows" class="button primary" href="https://github.com/wangqianhui1314520-oss/PrintFlow-SAIG29/releases/download/v1.4.0/PrintFlow-1.4.0-Windows-x64.zip"><svg aria-hidden="true"><use href="#down"/></svg>下载免安装评委包</a>
+  </nav>
+ </div>
+</header>
+<main class="frame">
+ <div class="title flex between">
+  <div>
+   <div class="title-name flex"><h1>光谱设计节</h1><span class="eyebrow">印刷案例</span></div>
+   <p class="description">切换物料查看实际出片，选好文件名即可下载样件。</p>
+  </div>
+  <nav class="doclinks" aria-label="批次交付文件">
+   <a class="button soft" href="https://github.com/wangqianhui1314520-oss/PrintFlow-SAIG29/releases/download/v1.4.0/PrintFlow-Spectrum-Results.zip" title="打包下载全部成品、Excel 清单、质检报告和成品总览"><svg aria-hidden="true"><use href="#listIcon"/></svg>整批下载<span class="extra"> · 含 Excel 清单</span></a>
+   <a class="button soft" href="proofs/report.pdf" target="_blank" rel="noopener" title="查看 PDF 质检报告"><svg aria-hidden="true"><use href="#reportIcon"/></svg>质检报告</a>
+   <a class="button soft" href="proofs/gallery.pdf" target="_blank" rel="noopener" title="查看全部物料缩略图"><svg aria-hidden="true"><use href="#thumbnails"/></svg>成品总览</a>
+  </nav>
+ </div>
+ <section class="board" id="board" aria-label="印刷样件工作台" hidden>
+  <aside class="rail card">
+   <h2>项目物料 <span class="count" id="count"></span></h2>
+   <nav class="list" id="list" aria-label="选择物料，可使用方向键切换"></nav>
+  </aside>
+  <section class="card paper" aria-label="印刷稿预览">
+   <div class="toolbar">
+    <h2 aria-live="polite"><span id="name"></span><span id="code" class="code"></span></h2>
+    <div class="meter">
+     <button id="prev" class="icon" type="button" aria-label="上一件" title="上一件（←）"><svg aria-hidden="true"><use href="#prevIcon"/></svg></button>
+     <span id="index"></span>
+     <button id="next" class="icon" type="button" aria-label="下一件" title="下一件（→）"><svg aria-hidden="true"><use href="#nextIcon"/></svg></button>
+    </div>
+   </div>
+   <div class="artboard"><button id="open" type="button" aria-label="放大当前印刷稿"><img id="preview" alt=""></button></div>
+   <div class="caption flex between">
+    <button id="expand" type="button" class="flex"><svg aria-hidden="true"><use href="#zoomIcon"/></svg>放大查看裁切线</button>
+    <a id="source" class="flex link" target="_blank" rel="noopener">打开成品 PDF<svg aria-hidden="true"><use href="#newIcon"/></svg></a>
+   </div>
+  </section>
+  <section class="card info" aria-label="规格与下载">
+   <div class="spec">
+    <div class="flex between">
+     <h2>印刷规格</h2>
+     <span class="status"><svg aria-hidden="true"><use href="#okIcon"/></svg>已出片</span>
+    </div>
+    <div class="size"><span>裁后成品尺寸</span><strong><b id="size"></b><small>mm</small></strong></div>
+    <dl class="props">
+     <div><dt>含出血尺寸</dt><dd id="bleedSize"></dd></div>
+     <div><dt>单边出血</dt><dd id="bleed"></dd></div>
+     <div><dt>印刷材质</dt><dd id="material"></dd></div>
+     <div><dt>裁切线</dt><dd id="marks"></dd></div>
+     <div><dt>最低有效分辨率</dt><dd id="ppi"></dd></div>
+    </dl>
+   </div>
+   <div class="output">
+    <h2>下载文件名</h2>
+    <div class="tabs" role="group" aria-label="下载命名规则">
+     <button type="button" aria-pressed="true">专业印刷</button>
+     <button type="button" aria-pressed="false">简洁命名</button>
+     <button type="button" aria-pressed="false">仅编号</button>
+    </div>
+    <div class="filename">
+     <span id="filename" aria-live="polite"></span>
+     <button type="button" class="icon" id="copy" aria-label="复制文件名" title="复制文件名"><svg aria-hidden="true"><use href="#copyIcon"/></svg></button>
+    </div>
+    <a class="button primary" id="download" download><svg aria-hidden="true"><use href="#down"/></svg>下载这份 PDF</a>
+   </div>
+  </section>
+ </section>
+ <div class="card" id="error" role="alert">样件数据未加载。请检查是否完整下载案例文件，或打开上方的<a href="proofs/gallery.pdf">成品总览</a>。</div>
+ <div class="help">
+   <svg aria-hidden="true"><use href="#infoIcon"/></svg>
+   <span>样件由 PrintFlow 桌面版预先导出，切换命名不改变 PDF 内容。要用自己的设计稿，请下载免安装评委包，在 Windows x64 上本地处理。</span>
+ </div>
+</main>
+<div role="status" id="toast" hidden></div>
+<dialog id="viewer" aria-labelledby="zoomName">
+ <div class="toolbar">
+  <h2 id="zoomName"></h2>
+  <div class="flex">
+   <button type="button" class="icon" id="less" aria-label="缩小" title="缩小（−）"><svg aria-hidden="true"><use href="#minusIcon"/></svg></button>
+   <span id="zoomValue"></span>
+   <button type="button" class="icon" id="more" aria-label="放大" title="放大（+）"><svg aria-hidden="true"><use href="#plusIcon"/></svg></button>
+   <button type="button" class="icon" id="fit" aria-label="适应窗口" title="适应窗口"><svg aria-hidden="true"><use href="#fitIcon"/></svg></button>
+   <button type="button" class="icon" id="close" aria-label="关闭大图" title="关闭（Esc）" autofocus><svg aria-hidden="true"><use href="#closeIcon"/></svg></button>
+  </div>
+ </div>
+ <div id="zoomArea"><img id="large" alt="" draggable="false"></div>
+</dialog>
+<script src="case-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const items=window.CASE_ITEMS;
+  if(!Array.isArray(items) || !items.length)return;
+  const $=id=>document.getElementById(id);
+  const tiles=[], modes=[...document.querySelectorAll('.tabs button')];
+  const viewer=$('viewer'), area=$('zoomArea'), img=$('large');
+  let current=0, mode=0, timer, zoom=1, drag=null;
+  const two=n=>String(n).padStart(2,'0');
+  const number=n=>Number(n.toFixed(3));
+  function notify(s){
+    clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;
+    timer=setTimeout(()=>$('toast').hidden=true,2200);
+  }
+  function updateName(m){
+    mode=m;
+    const it=items[current], out=[it.filename,it.id+'_'+it.name+'_'+it.w+'x'+it.h+'mm.pdf',it.id+'.pdf'][m];
+    modes.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===m)));
+    $('filename').textContent=out;
+    $('download').download=out;
+    $('download').href=it.pdf;
+  }
+  function select(index,focus=false){
+    current=(index+items.length)%items.length;
+    const it=items[current];
+    tiles.forEach((el,i)=>{
+      el.setAttribute('aria-current',String(i===current));
+      el.tabIndex=i===current?0:-1;
+    });
+    const tile=tiles[current],list=$('list');
+    if(focus)tile.focus({preventScroll:true});
+    const bounds=tile.getBoundingClientRect(),frame=list.getBoundingClientRect();
+    if(bounds.top<frame.top)list.scrollTop+=bounds.top-frame.top-8;
+    if(bounds.bottom>frame.bottom)list.scrollTop+=bounds.bottom-frame.bottom+8;
+    if(bounds.left<frame.left)list.scrollLeft+=bounds.left-frame.left-8;
+    if(bounds.right>frame.right)list.scrollLeft+=bounds.right-frame.right+8;
+    $('index').textContent=two(current+1)+' / '+two(items.length);
+    $('name').textContent=it.name;
+    $('code').textContent=it.id;
+    $('size').textContent=it.w+' × '+it.h;
+    $('bleedSize').textContent=number(it.w+2*it.bleed)+' × '+number(it.h+2*it.bleed)+' mm';
+    $('bleed').textContent=it.bleed+' mm';
+    $('material').textContent=it.material;
+    $('marks').textContent=it.marks+' 条';
+    $('ppi').textContent=it.ppi==null?'纯矢量':number(it.ppi)+' PPI';
+    $('source').href=it.pdf;
+    $('preview').alt=it.id+' '+it.name+'，含出血、裁切线和材质标注的完整印刷稿';
+    $('preview').src=it.image;
+    updateName(mode);
+    if(viewer.open)loadLarge();
+  }
+  items.forEach((it,i)=>{
+    const el=document.createElement('button'),thumb=document.createElement('img'),label=document.createElement('span'),code=document.createElement('small');
+    el.type='button';el.className='tile';thumb.alt='';thumb.src=it.image;
+    label.textContent=it.name;code.textContent=it.id;
+    label.append(code);el.append(thumb,label);$('list').append(el);tiles.push(el);
+    el.onclick=()=>select(i);
+  });
+  modes.forEach((el,i)=>el.onclick=()=>updateName(i));
+  $('prev').onclick=()=>select(current-1);
+  $('next').onclick=()=>select(current+1);
+  $('copy').onclick=async()=>{
+    try{await navigator.clipboard.writeText($('filename').textContent);notify('已复制文件名');}
+    catch{
+      const selection=window.getSelection(), range=document.createRange();
+      range.selectNodeContents($('filename'));selection.removeAllRanges();selection.addRange(range);
+      notify('文件名已选中，请手动复制');
+    }
+  };
+  function scale(n){
+    if(!viewer.open || !img.naturalWidth)return;
+    const x=(area.scrollLeft+area.clientWidth/2)/Math.max(1,area.scrollWidth);
+    const y=(area.scrollTop+area.clientHeight/2)/Math.max(1,area.scrollHeight);
+    zoom=Math.min(6,Math.max(1,n));
+    const k=zoom*Math.min((area.clientWidth-36)/img.naturalWidth,(area.clientHeight-36)/img.naturalHeight);
+    img.style.width=Math.max(1,img.naturalWidth*k)+'px';img.style.height=Math.max(1,img.naturalHeight*k)+'px';
+    area.scrollLeft=area.scrollWidth*x-area.clientWidth/2;
+    area.scrollTop=area.scrollHeight*y-area.clientHeight/2;
+    $('less').disabled=zoom===1;$('more').disabled=zoom===6;
+    $('zoomValue').textContent=number(zoom)+'×';
+    area.classList.toggle('pan',zoom>1);
+  }
+  function loadLarge(){
+    $('zoomName').textContent=items[current].id+' · '+items[current].name;
+    img.alt=$('preview').alt;img.src=$('preview').src;
+    if(img.complete)scale(1);
+  }
+  img.onload=()=>scale(1);
+  $('open').onclick=$('expand').onclick=()=>{
+    if(!viewer.showModal){$('source').click();return;}
+    viewer.showModal();loadLarge();
+  };
+  $('more').onclick=()=>scale(zoom+0.5);
+  $('less').onclick=()=>scale(zoom-0.5);
+  $('fit').onclick=()=>scale(1);
+  $('close').onclick=()=>viewer.close();
+  area.ondblclick=()=>scale(zoom===1?2:1);
+  area.onpointerdown=e=>{
+    if(e.pointerType!=='mouse'||zoom===1||e.button!==0)return;
+    drag={x:e.clientX+area.scrollLeft,y:e.clientY+area.scrollTop};
+    area.setPointerCapture(e.pointerId);area.classList.add('drag');
+  };
+  area.onpointermove=e=>{if(drag){area.scrollLeft=drag.x-e.clientX;area.scrollTop=drag.y-e.clientY;}};
+  area.onlostpointercapture=()=>{drag=null;area.classList.remove('drag');};
+  window.addEventListener('resize',()=>scale(zoom));
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const inList=tiles.includes(e.target),tab=modes.indexOf(e.target);
+    if(tab!==-1&&['ArrowLeft','ArrowRight'].includes(e.key)){
+      updateName((tab+(e.key==='ArrowLeft'?2:1))%3);modes[mode].focus();
+    }else if(e.key==='ArrowLeft'||(inList&&e.key==='ArrowUp'))select(current-1,inList);
+    else if(e.key==='ArrowRight'||(inList&&e.key==='ArrowDown'))select(current+1,inList);
+    else if(e.key==='Home'&&inList)select(0,true);
+    else if(e.key==='End'&&inList)select(items.length-1,true);
+    else if(viewer.open&&['+','='].includes(e.key))scale(zoom+0.5);
+    else if(viewer.open&&e.key==='-')scale(zoom-0.5);
+    else return;
+    e.preventDefault();
+  });
+  $('count').textContent=items.length;
+  $('board').hidden=false;
+  select(0);$('error').hidden=true;
+})();
+</script>
+</body>
+</html>
