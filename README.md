@@ -1,3 +1,50 @@
+
+# PrintFlow 印前助手（SAIG 2026 · #29）
+
+> 把一张尺寸表和一组设计稿，变成按物料编号命名的印刷 PDF；在本机逐件核对出血、裁切线、材质和分辨率。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ⚠️ 不适用 | Windows 桌面 WinForms 程序（C# + Python 组件），没有移动端界面；`docs/` 是在线案例证明页 |
+| 🌗 白色 / 深色双主题 | ❌ 未做 | 桌面程序单主题，仓库内无主题切换 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开），含在线案例页 `docs/` |
+| 🧾 代码管理 | ✅ 达标 | Git 历史完整；`tests/` 校验脚本 + `SHA256SUMS.txt` |
+| 🤖 AI 模型声明 | ✅ 已写明 | 本地不调用模型；可选 **DeepSeek**（自行配置后辅助检索，只发送预定义主题标签，不发送设计稿/路径/表格/提问原文；密钥不随包分发） |
+| 🖥️ 前后端分离 | ⚠️ 未分离 | 单体桌面应用：C# WinForms 界面（`PrintFlow.cs` 等）+ `components/` Python 组件 |
+| 🗄️ 数据库 | ❌ 未使用 | 无数据库：直接读尺寸表 / 设计稿，输出 PDF 与报告文件 |
+| 🎬 演示视频 | ⚠️ 无视频 | `docs/index.html` 在线案例页 + `docs/assets` 10 张 + `docs/guide` 5 张操作图 + `docs/proofs` 11 份 PDF 证明 |
+
+## 二、项目亮点
+
+- **端到端印前流程**：尺寸表 → 物料编号命名 → 出血/裁切线/材质/分辨率逐件核对 → 打包输出印刷 PDF。
+- **光谱设计节案例**：`docs/proofs/SP-001.pdf`–`SP-010.pdf` 十份成品证明 + `gallery.pdf`、`report.pdf`。
+- **离线免安装**：Windows 免安装版无需登录、无需配置密钥；`portable/` 提供便携封装。
+- **可选 DeepSeek 辅助检索**（只发主题标签，隐私友好）。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明（含「评委快速体验 · 光谱设计节」） |
+| `PrintFlow.cs` | WinForms 主程序 |
+| `Naming.cs` | 物料编号命名规则 |
+| `Advice.cs` | 核验建议逻辑 |
+| `DeepSeek.cs` | 可选 DeepSeek 接入 |
+| `PrintFlow.ico` | 应用图标 |
+| `build.py` | 构建脚本 |
+| `components/` | Python 组件：`engine.py` 引擎、`audit.py` 审核、`packing.py` 打包、`report.py` 报告、`worker.py` 工作进程 |
+| `portable/` | 便携封装：`Loader.cs.in`、`prepare.py` |
+| `docs/` | 在线案例页：`index.html`、`case-data.js`，`assets/` 10 张，`guide/` 5 张操作图，`proofs/` 11 份 PDF 证明 |
+| `examples/` | `generate_case.py` 生成示例、`01-START.cmd` 启动示例 |
+| `tests/` | `verify.py`、`verify_case.py` 校验脚本 |
+| `BUILD.md` / `GUIDE.md` / `requirements.txt` / `SHA256SUMS.txt` | 构建说明 / 使用指南 / 依赖 / 校验和 |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # PrintFlow 印前助手
 
 把一张尺寸表和一组设计稿，变成按物料编号命名的印刷 PDF。可在本机逐件核对出血、裁切线、材质和分辨率。**Windows 免安装版无需登录、无需配置密钥。**
