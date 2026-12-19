@@ -14,7 +14,7 @@
 | 🤖 AI 模型声明 | ✅ 已写明 | 本地不调用模型；可选 **DeepSeek**（自行配置后辅助检索，只发送预定义主题标签，不发送设计稿/路径/表格/提问原文；密钥不随包分发） |
 | 🖥️ 前后端分离 | ⚠️ 未分离 | 单体桌面应用：C# WinForms 界面（`PrintFlow.cs` 等）+ `components/` Python 组件 |
 | 🗄️ 数据库 | ❌ 未使用 | 无数据库：直接读尺寸表 / 设计稿，输出 PDF 与报告文件 |
-| 🎬 演示视频 | ⚠️ 无视频 | `docs/index.html` 在线案例页 + `docs/assets` 10 张 + `docs/guide` 5 张操作图 + `docs/proofs` 11 份 PDF 证明 |
+| 🎬 演示视频 | ✅ 在库 | [docs/demo.mp4](docs/demo.mp4)（74 秒 · 1280×720）；另附 `docs/index.html` 在线案例页 + `docs/assets` 10 张 + `docs/guide` 5 张操作图 + `docs/proofs` 11 份 PDF 证明 |
 
 ## 二、项目亮点
 
